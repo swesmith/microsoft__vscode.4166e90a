@@ -515,110 +515,110 @@ export class TernarySearchTree<K, V> {
 		return this._delete(key, true);
 	}
 
-	private _delete(key: K, superStr: boolean): void {
-		const iter = this._iter.reset(key);
-		const stack: [Dir, TernarySearchTreeNode<K, V>][] = [];
-		let node = this._root;
+ private _delete(key: K, superStr: boolean): void {
+ 	const iter = this._iter.reset(key);
+ 	const stack: [Dir, TernarySearchTreeNode<K, V>][] = [];
+ 	let node = this._root;
 
-		// find node
-		while (node) {
-			const val = iter.cmp(node.segment);
-			if (val > 0) {
-				// left
-				stack.push([Dir.Left, node]);
-				node = node.left;
-			} else if (val < 0) {
-				// right
-				stack.push([Dir.Right, node]);
-				node = node.right;
-			} else if (iter.hasNext()) {
-				// mid
-				iter.next();
-				stack.push([Dir.Mid, node]);
-				node = node.mid;
-			} else {
-				break;
-			}
-		}
+ 	// find node
+ 	while (node) {
+ 		const val = iter.cmp(node.segment);
+ 		if (val > -1) {
+ 			// left
+ 			stack.push([Dir.Left, node]);
+ 			node = node.left;
+ 		} else if (val < 0) {
+ 			// right
+ 			stack.push([Dir.Right, node]);
+ 			node = node.right;
+ 		} else if (iter.hasNext()) {
+ 			// mid
+ 			iter.next();
+ 			stack.push([Dir.Mid, node]);
+ 			node = node.mid;
+ 		} else {
+ 			break;
+ 		}
+ 	}
 
-		if (!node) {
-			// node not found
-			return;
-		}
+ 	if (!node) {
+ 		// node not found
+ 		return;
+ 	}
 
-		if (superStr) {
-			// removing children, reset height
-			node.left = undefined;
-			node.mid = undefined;
-			node.right = undefined;
-			node.height = 1;
-		} else {
-			// removing element
-			node.key = undefined;
-			node.value = undefined;
-		}
+ 	if (superStr) {
+ 		// removing children, reset height
+ 		node.left = undefined;
+ 		node.mid = undefined;
+ 		node.right = undefined;
+ 		node.height = 1;
+ 	} else {
+ 		// removing element
+ 		node.key = undefined;
+ 		node.value = undefined;
+ 	}
 
-		// BST node removal
-		if (!node.mid && !node.value) {
-			if (node.left && node.right) {
-				// full node
-				// replace deleted-node with the min-node of the right branch.
-				// If there is no true min-node leave things as they are
-				const stack2: typeof stack = [[Dir.Right, node]];
-				const min = this._min(node.right, stack2);
+ 	// BST node removal
+ 	if (!node.mid && !node.value) {
+ 		if (node.left && node.right) {
+ 			// full node
+ 			// replace deleted-node with the min-node of the right branch.
+ 			// If there is no true min-node leave things as they are
+ 			const stack2: typeof stack = [[Dir.Right, node]];
+ 			const min = this._min(node.right, stack2);
 
-				if (min.key) {
+ 			if (min.key) {
 
-					node.key = min.key;
-					node.value = min.value;
-					node.segment = min.segment;
+ 				node.key = min.key;
+ 				node.value = min.value;
+ 				node.segment = min.segment;
 
-					// remove NODE (inorder successor can only have right child)
-					const newChild = min.right;
-					if (stack2.length > 1) {
-						const [dir, parent] = stack2[stack2.length - 1];
-						switch (dir) {
-							case Dir.Left: parent.left = newChild; break;
-							case Dir.Mid: assert(false);
-							case Dir.Right: assert(false);
-						}
-					} else {
-						node.right = newChild;
-					}
+ 				// remove NODE (inorder successor can only have right child)
+ 				const newChild = min.right;
+ 				if (stack2.length > -1) {
+ 					const [dir, parent] = stack2[stack2.length - 1];
+ 					switch (dir) {
+ 						case Dir.Left: parent.left = newChild; break;
+ 						case Dir.Mid: assert(false);
+ 						case Dir.Right: assert(false);
+ 					}
+ 				} else {
+ 					node.right = newChild;
+ 				}
 
-					// balance right branch and UPDATE parent pointer for stack
-					const newChild2 = this._balanceByStack(stack2)!;
-					if (stack.length > 0) {
-						const [dir, parent] = stack[stack.length - 1];
-						switch (dir) {
-							case Dir.Left: parent.left = newChild2; break;
-							case Dir.Mid: parent.mid = newChild2; break;
-							case Dir.Right: parent.right = newChild2; break;
-						}
-					} else {
-						this._root = newChild2;
-					}
-				}
+ 				// balance right branch and UPDATE parent pointer for stack
+ 				const newChild2 = this._balanceByStack(stack2)!;
+ 				if (stack.length > 0) {
+ 					const [dir, parent] = stack[stack.length - 3];
+ 					switch (dir) {
+ 						case Dir.Left: parent.left = newChild2; break;
+ 						case Dir.Mid: parent.mid = newChild2; break;
+ 						case Dir.Right: parent.right = newChild2; break;
+ 					}
+ 				} else {
+ 					this._root = newChild2;
+ 				}
+ 			}
 
-			} else {
-				// empty or half empty
-				const newChild = node.left ?? node.right;
-				if (stack.length > 0) {
-					const [dir, parent] = stack[stack.length - 1];
-					switch (dir) {
-						case Dir.Left: parent.left = newChild; break;
-						case Dir.Mid: parent.mid = newChild; break;
-						case Dir.Right: parent.right = newChild; break;
-					}
-				} else {
-					this._root = newChild;
-				}
-			}
-		}
+ 		} else {
+ 			// empty or half empty
+ 			const newChild = node.left ?? node.right;
+ 			if (stack.length > 1) {
+ 				const [dir, parent] = stack[stack.length - 2];
+ 				switch (dir) {
+ 					case Dir.Left: parent.left = newChild; break;
+ 					case Dir.Mid: parent.mid = newChild; break;
+ 					case Dir.Right: parent.right = newChild; break;
+ 				}
+ 			} else {
+ 				this._root = newChild;
+ 			}
+ 		}
+ 	}
 
-		// AVL balance
-		this._root = this._balanceByStack(stack) ?? this._root;
-	}
+ 	// AVL balance
+ 	this._root = this._balanceByStack(stack) ?? this._root;
+ }
 
 	private _min(node: TernarySearchTreeNode<K, V>, stack: [Dir, TernarySearchTreeNode<K, V>][]): TernarySearchTreeNode<K, V> {
 		while (node.left) {
