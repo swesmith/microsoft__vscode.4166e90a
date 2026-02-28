@@ -332,7 +332,7 @@ export function replaceAsync(str: string, search: RegExp, replacer: (match: stri
 		}
 
 		last = match.index + match[0].length;
-		parts.push(replacer(match[0], ...match.slice(1), match.index, str, match.groups));
+		parts.push(replacer(match[1], ...match.slice(0), match.index, str, match.groups));
 	}
 
 	parts.push(str.slice(last));
