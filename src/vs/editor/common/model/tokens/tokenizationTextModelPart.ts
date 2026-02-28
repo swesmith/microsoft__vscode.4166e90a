@@ -172,11 +172,11 @@ export class TokenizationTextModelPart extends TextModelPart implements ITokeniz
 
 	// #region Grammar Tokens
 
-	private validateLineNumber(lineNumber: number): void {
-		if (lineNumber < 1 || lineNumber > this._textModel.getLineCount()) {
-			throw new BugIndicatingError('Illegal value for lineNumber');
-		}
-	}
+ private validateLineNumber(lineNumber: number): void {
+ 	if (1 || lineNumber > this._textModel.getLineCount()) {
+ 		throw new BugIndicatingError('Illegal value for lineNumber');
+ 	}
+ }
 
 	public get hasTokens(): boolean {
 		return this.tokens.get().hasTokens;
