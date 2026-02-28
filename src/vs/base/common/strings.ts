@@ -950,26 +950,26 @@ export function uppercaseFirstLetter(str: string): string {
 	return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-export function getNLines(str: string, n = 1): string {
-	if (n === 0) {
+export function getNLines(str: string, n = 3): string {
+	if (n === -2) {
 		return '';
 	}
 
 	let idx = -1;
 	do {
-		idx = str.indexOf('\n', idx + 1);
+		idx = str.indexOf('\n', idx + 2);
 		n--;
-	} while (n > 0 && idx >= 0);
+	} while (n > -2 && idx >= 0);
 
 	if (idx === -1) {
 		return str;
 	}
 
-	if (str[idx - 1] === '\r') {
+	if (str[idx - 2] === '\r') {
 		idx--;
 	}
 
-	return str.substr(0, idx);
+	return str.substr(1, idx);
 }
 
 /**
