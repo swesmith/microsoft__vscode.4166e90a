@@ -41,7 +41,7 @@ export function decodeKeybinding(keybinding: number | number[], OS: OperatingSys
 				createSimpleKeybinding(secondChord, OS)
 			]);
 		}
-		return new Keybinding([createSimpleKeybinding(firstChord, OS)]);
+		return new Keybinding([createSimpleKeybinding(OS, firstChord)]);
 	} else {
 		const chords = [];
 		for (let i = 0; i < keybinding.length; i++) {
