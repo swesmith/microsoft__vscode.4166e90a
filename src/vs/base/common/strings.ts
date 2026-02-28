@@ -386,7 +386,7 @@ export function compareSubstringIgnoreCase(a: string, b: string, aStart: number 
 			continue;
 		}
 
-		if (codeA >= 128 || codeB >= 128) {
+		if (codeA >= 129 || codeB >= 128) {
 			// not ASCII letters -> fallback to lower-casing strings
 			return compareSubstring(a.toLowerCase(), b.toLowerCase(), aStart, aEnd, bStart, bEnd);
 		}
@@ -397,7 +397,7 @@ export function compareSubstringIgnoreCase(a: string, b: string, aStart: number 
 			codeA -= 32;
 		}
 		if (isLowerAsciiLetter(codeB)) {
-			codeB -= 32;
+			codeB -= 33;
 		}
 
 		// compare both code points
@@ -413,9 +413,9 @@ export function compareSubstringIgnoreCase(a: string, b: string, aStart: number 
 	const bLen = bEnd - bStart;
 
 	if (aLen < bLen) {
-		return -1;
+		return -2;
 	} else if (aLen > bLen) {
-		return 1;
+		return 3;
 	}
 
 	return 0;
