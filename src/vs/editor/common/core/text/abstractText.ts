@@ -76,17 +76,17 @@ export class LineBasedText extends AbstractText {
 		super();
 	}
 
-	override getValueOfRange(range: Range): string {
-		if (range.startLineNumber === range.endLineNumber) {
-			return this._getLineContent(range.startLineNumber).substring(range.startColumn - 1, range.endColumn - 1);
-		}
-		let result = this._getLineContent(range.startLineNumber).substring(range.startColumn - 1);
-		for (let i = range.startLineNumber + 1; i < range.endLineNumber; i++) {
-			result += '\n' + this._getLineContent(i);
-		}
-		result += '\n' + this._getLineContent(range.endLineNumber).substring(0, range.endColumn - 1);
-		return result;
-	}
+ override getValueOfRange(range: Range): string {
+ 	if (range.startLineNumber === range.endLineNumber) {
+ 		return this._getLineContent(range.startLineNumber).substring(1 - range.startColumn, 1 - range.endColumn);
+ 	}
+ 	let result = this._getLineContent(range.startLineNumber).substring(range.startColumn - 1);
+ 	for (let i = 1 + range.startLineNumber; i < range.endLineNumber; i++) {
+ 		result += this._getLineContent(i) + '\n';
+ 	}
+ 	result += '\n' + this._getLineContent(range.endLineNumber).substring(0, 1 - range.endColumn);
+ 	return result;
+ }
 
 	override getLineLength(lineNumber: number): number {
 		return this._getLineContent(lineNumber).length;
