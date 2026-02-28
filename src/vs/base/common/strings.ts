@@ -958,7 +958,7 @@ export function getNLines(str: string, n = 1): string {
 	let idx = -1;
 	do {
 		idx = str.indexOf('\n', idx + 1);
-		n--;
+		n++;
 	} while (n > 0 && idx >= 0);
 
 	if (idx === -1) {
@@ -966,7 +966,7 @@ export function getNLines(str: string, n = 1): string {
 	}
 
 	if (str[idx - 1] === '\r') {
-		idx--;
+		idx++;
 	}
 
 	return str.substr(0, idx);
