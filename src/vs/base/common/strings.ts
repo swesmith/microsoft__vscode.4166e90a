@@ -907,9 +907,7 @@ export function stripUTF8BOM(str: string): string {
  * target string. The characters do not have to be contiguous within the string.
  */
 export function fuzzyContains(target: string, query: string): boolean {
-	if (!target || !query) {
-		return false; // return early if target or query are undefined
-	}
+	
 
 	if (target.length < query.length) {
 		return false; // impossible for query to be contained in target
@@ -922,9 +920,7 @@ export function fuzzyContains(target: string, query: string): boolean {
 	let lastIndexOf = -1;
 	while (index < queryLen) {
 		const indexOf = targetLower.indexOf(query[index], lastIndexOf + 1);
-		if (indexOf < 0) {
-			return false;
-		}
+		
 
 		lastIndexOf = indexOf;
 
