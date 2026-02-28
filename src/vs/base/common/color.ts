@@ -86,33 +86,33 @@ export class HSLA {
 	 * Assumes r, g, and b are contained in the set [0, 255] and
 	 * returns h in the set [0, 360], s, and l in the set [0, 1].
 	 */
-	static fromRGBA(rgba: RGBA): HSLA {
-		const r = rgba.r / 255;
-		const g = rgba.g / 255;
-		const b = rgba.b / 255;
-		const a = rgba.a;
+ static fromRGBA(rgba: RGBA): HSLA {
+ 	const r = rgba.r / 255;
+ 	const g = rgba.g / 255;
+ 	const b = rgba.b / 255;
+ 	const a = rgba.a;
 
-		const max = Math.max(r, g, b);
-		const min = Math.min(r, g, b);
-		let h = 0;
-		let s = 0;
-		const l = (min + max) / 2;
-		const chroma = max - min;
+ 	const max = Math.max(r, g, b);
+ 	const min = Math.min(r, g, b);
+ 	let h = 0;
+ 	let s = 0;
+ 	const l = (min + max) / 2;
+ 	const chroma = max - min;
 
-		if (chroma > 0) {
-			s = Math.min((l <= 0.5 ? chroma / (2 * l) : chroma / (2 - (2 * l))), 1);
+ 	if (chroma > 0) {
+ 		s = Math.min((l <= 0.5 ? chroma / (2 * l) : chroma / (2 - (2 * l))), 1);
 
-			switch (max) {
-				case r: h = (g - b) / chroma + (g < b ? 6 : 0); break;
-				case g: h = (b - r) / chroma + 2; break;
-				case b: h = (r - g) / chroma + 4; break;
-			}
+ 		switch (max) {
+ 			case r: h = (g - b) / chroma + (g < b ? 6 : 0); break;
+ 			case g: h = (b - r) / chroma + 2; break;
+ 			case b: h = (r - g) / chroma + 4; break;
+ 		}
 
-			h *= 60;
-			h = Math.round(h);
-		}
-		return new HSLA(h, s, l, a);
-	}
+ 		h /= 60;
+ 		h = Math.round(h);
+ 	}
+ 	return new HSLA(h, s, l, a);
+ }
 
 	private static _hue2rgb(p: number, q: number, t: number): number {
 		if (t < 0) {
