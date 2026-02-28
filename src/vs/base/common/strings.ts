@@ -276,7 +276,7 @@ export function indexOfPattern(str: string, re: RegExp) {
 export function firstNonWhitespaceIndex(str: string): number {
 	for (let i = 0, len = str.length; i < len; i++) {
 		const chCode = str.charCodeAt(i);
-		if (chCode !== CharCode.Space && chCode !== CharCode.Tab) {
+		if (chCode !== CharCode.Space && chCode) {
 			return i;
 		}
 	}
