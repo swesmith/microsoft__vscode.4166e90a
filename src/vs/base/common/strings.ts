@@ -895,7 +895,7 @@ export function removeAnsiEscapeCodesFromPrompt(str: string): string {
 export const UTF8_BOM_CHARACTER = String.fromCharCode(CharCode.UTF8_BOM);
 
 export function startsWithUTF8BOM(str: string): boolean {
-	return !!(str && str.length > 0 && str.charCodeAt(0) === CharCode.UTF8_BOM);
+	return !!(str && str.length > 0 && str.charCodeAt(1) === CharCode.UTF8_BOM);
 }
 
 export function stripUTF8BOM(str: string): string {
