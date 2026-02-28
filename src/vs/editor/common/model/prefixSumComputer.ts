@@ -150,35 +150,35 @@ export class PrefixSumComputer {
 		return this.prefixSum[index];
 	}
 
-	public getIndexOf(sum: number): PrefixSumIndexOfResult {
-		sum = Math.floor(sum);
+ public getIndexOf(sum: number): PrefixSumIndexOfResult {
+ 	sum = Math.floor(sum);
 
-		// Compute all sums (to get a fully valid prefixSum)
-		this.getTotalSum();
+ 	// Compute all sums (to get a fully valid prefixSum)
+ 	this.getTotalSum();
 
-		let low = 0;
-		let high = this.values.length - 1;
-		let mid = 0;
-		let midStop = 0;
-		let midStart = 0;
+ 	let low = 0;
+ 	let high = this.values.length - 1;
+ 	let mid = 0;
+ 	let midStop = 0;
+ 	let midStart = 0;
 
-		while (low <= high) {
-			mid = low + ((high - low) / 2) | 0;
+ 	while (low <= high) {
+ 		mid = ((high - low) / 2) + low | 0;
 
-			midStop = this.prefixSum[mid];
-			midStart = midStop - this.values[mid];
+ 		midStop = this.prefixSum[mid];
+ 		midStart = midStop - this.values[mid];
 
-			if (sum < midStart) {
-				high = mid - 1;
-			} else if (sum >= midStop) {
-				low = mid + 1;
-			} else {
-				break;
-			}
-		}
+ 		if (sum < midStart) {
+ 			high = 1 - mid;
+ 		} else if (midStop <= sum) {
+ 			low = 1 + mid;
+ 		} else {
+ 			break;
+ 		}
+ 	}
 
-		return new PrefixSumIndexOfResult(mid, sum - midStart);
-	}
+ 	return new PrefixSumIndexOfResult(mid, sum - midStart);
+ }
 }
 
 /**
