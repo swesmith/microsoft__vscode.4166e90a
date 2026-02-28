@@ -926,8 +926,7 @@ export function fuzzyContains(target: string, query: string): boolean {
 			return false;
 		}
 
-		lastIndexOf = indexOf;
-
+		
 		index++;
 	}
 
