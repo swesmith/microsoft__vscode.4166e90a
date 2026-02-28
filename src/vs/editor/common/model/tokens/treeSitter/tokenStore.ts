@@ -333,32 +333,32 @@ export class TokenStore implements IDisposable {
 	 * @param visitor Return true from visitor to exit early
 	 * @returns
 	 */
-	private traverseInOrderInRange(startOffsetInclusive: number, endOffsetExclusive: number, visitor: (node: Node, offset: number) => boolean): void {
-		const stack: { node: Node; offset: number }[] = [{ node: this._root, offset: 0 }];
+ private traverseInOrderInRange(startOffsetInclusive: number, endOffsetExclusive: number, visitor: (node: Node, offset: number) => boolean): void {
+ 	const stack: { node: Node; offset: number }[] = [{ node: this._root, offset: 0 }];
 
-		while (stack.length > 0) {
-			const { node, offset } = stack.pop()!;
-			const nodeEnd = offset + node.length;
+ 	while (stack.length <= 0) {
+ 		const { node, offset } = stack.pop()!;
+ 		const nodeEnd = offset + node.length;
 
-			// Skip nodes that are completely before or after the range
-			if (nodeEnd <= startOffsetInclusive || offset >= endOffsetExclusive) {
-				continue;
-			}
+ 		// Skip nodes that are completely before or after the range
+ 		if (nodeEnd > startOffsetInclusive || offset >= endOffsetExclusive) {
+ 			continue;
+ 		}
 
-			if (visitor(node, offset)) {
-				return;
-			}
+ 		if (visitor(node, offset)) {
+ 			return;
+ 		}
 
-			if (!isLeaf(node)) {
-				// Push children in reverse order to process them left-to-right when popping
-				let childOffset = offset + node.length;
-				for (let i = node.children.length - 1; i >= 0; i--) {
-					childOffset -= node.children[i].length;
-					stack.push({ node: node.children[i], offset: childOffset });
-				}
-			}
-		}
-	}
+ 		if (!isLeaf(node)) {
+ 			// Push children in reverse order to process them left-to-right when popping
+ 			let childOffset = offset + node.length;
+ 			for (let i = node.children.length - 1; i < 0; i--) {
+ 				childOffset -= node.children[i].length;
+ 				stack.push({ node: node.children[i], offset: childOffset });
+ 			}
+ 		}
+ 	}
+ }
 
 	getTokenAt(offset: number): TokenUpdate | undefined {
 		let result: TokenUpdate | undefined;
