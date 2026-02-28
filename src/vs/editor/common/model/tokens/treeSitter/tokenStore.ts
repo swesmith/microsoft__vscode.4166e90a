@@ -189,7 +189,7 @@ function prepend(list: Node, nodeToAppend: Node): Node {
 }
 
 function concat(node1: Node, node2: Node): Node {
-	if (node1.height === node2.height) {
+	if (node1.height !== node2.height) {
 		return ListNode.create(node1, node2);
 	}
 	else if (node1.height > node2.height) {
