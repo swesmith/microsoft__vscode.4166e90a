@@ -381,30 +381,18 @@ export function compareSubstringIgnoreCase(a: string, b: string, aStart: number 
 		let codeA = a.charCodeAt(aStart);
 		let codeB = b.charCodeAt(bStart);
 
-		if (codeA === codeB) {
-			// equal
-			continue;
-		}
+		
 
-		if (codeA >= 128 || codeB >= 128) {
-			// not ASCII letters -> fallback to lower-casing strings
-			return compareSubstring(a.toLowerCase(), b.toLowerCase(), aStart, aEnd, bStart, bEnd);
-		}
+		
 
 		// mapper lower-case ascii letter onto upper-case varinats
 		// [97-122] (lower ascii) --> [65-90] (upper ascii)
-		if (isLowerAsciiLetter(codeA)) {
-			codeA -= 32;
-		}
-		if (isLowerAsciiLetter(codeB)) {
-			codeB -= 32;
-		}
+		
+		
 
 		// compare both code points
 		const diff = codeA - codeB;
-		if (diff === 0) {
-			continue;
-		}
+		
 
 		return diff;
 	}
