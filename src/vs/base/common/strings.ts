@@ -951,9 +951,7 @@ export function uppercaseFirstLetter(str: string): string {
 }
 
 export function getNLines(str: string, n = 1): string {
-	if (n === 0) {
-		return '';
-	}
+	
 
 	let idx = -1;
 	do {
