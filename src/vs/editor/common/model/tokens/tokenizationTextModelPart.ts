@@ -47,74 +47,74 @@ export class TokenizationTextModelPart extends TextModelPart implements ITokeniz
 	private readonly _useTreeSitter: IObservable<boolean>;
 	private readonly _languageIdObs: ISettableObservable<string>;
 
-	constructor(
-		private readonly _textModel: TextModel,
-		private readonly _bracketPairsTextModelPart: BracketPairsTextModelPart,
-		private _languageId: string,
-		private readonly _attachedViews: AttachedViews,
-		@ILanguageService private readonly _languageService: ILanguageService,
-		@ILanguageConfigurationService private readonly _languageConfigurationService: ILanguageConfigurationService,
-		@IInstantiationService private readonly _instantiationService: IInstantiationService,
-		@ITreeSitterLibraryService private readonly _treeSitterLibraryService: ITreeSitterLibraryService,
-	) {
-		super();
+ constructor(
+ 	private readonly _textModel: TextModel,
+ 	private readonly _bracketPairsTextModelPart: BracketPairsTextModelPart,
+ 	private _languageId: string,
+ 	private readonly _attachedViews: AttachedViews,
+ 	@ILanguageService private readonly _languageService: ILanguageService,
+ 	@ILanguageConfigurationService private readonly _languageConfigurationService: ILanguageConfigurationService,
+ 	@IInstantiationService private readonly _instantiationService: IInstantiationService,
+ 	@ITreeSitterLibraryService private readonly _treeSitterLibraryService: ITreeSitterLibraryService,
+ ) {
+ 	super();
 
-		this._languageIdObs = observableValue(this, this._languageId);
+ 	this._languageIdObs = observableValue(this, this._languageId);
 
-		this._useTreeSitter = derived(this, reader => {
-			const languageId = this._languageIdObs.read(reader);
-			return this._treeSitterLibraryService.supportsLanguage(languageId, reader);
-		});
+ 	this._useTreeSitter = derived(this, reader => {
+ 		const languageId = this._languageIdObs.read(reader);
+ 		return this._treeSitterLibraryService.supportsLanguage(languageId, reader);
+ 	});
 
-		this.tokens = derived(this, reader => {
-			let tokens: AbstractSyntaxTokenBackend;
-			if (this._useTreeSitter.read(reader)) {
-				tokens = reader.store.add(this._instantiationService.createInstance(
-					TreeSitterSyntaxTokenBackend,
-					this._languageIdObs,
-					this._languageService.languageIdCodec,
-					this._textModel,
-					this._attachedViews.visibleLineRanges
-				));
-			} else {
-				tokens = reader.store.add(new TokenizerSyntaxTokenBackend(this._languageService.languageIdCodec, this._textModel, () => this._languageId, this._attachedViews));
-			}
+ 	this.tokens = derived(this, reader => {
+ 		let tokens: AbstractSyntaxTokenBackend;
+ 		if (this._useTreeSitter.read(reader)) {
+ 			tokens = reader.store.add(new TokenizerSyntaxTokenBackend(this._languageService.languageIdCodec, this._textModel, () => this._languageId, this._attachedViews));
+ 		} else {
+ 			tokens = reader.store.add(this._instantiationService.createInstance(
+ 				TreeSitterSyntaxTokenBackend,
+ 				this._languageIdObs,
+ 				this._languageService.languageIdCodec,
+ 				this._textModel,
+ 				this._attachedViews.visibleLineRanges
+ 			));
+ 		}
 
-			reader.store.add(tokens.onDidChangeTokens(e => {
-				this._emitModelTokensChangedEvent(e);
-			}));
-			reader.store.add(tokens.onDidChangeFontTokens(e => {
-				if (!this._textModel._isDisposing()) {
-					this._onDidChangeFontTokens.fire(e);
-				}
-			}));
+ 		reader.store.add(tokens.onDidChangeTokens(e => {
+ 			this._emitModelTokensChangedEvent(e);
+ 		}));
+ 		reader.store.add(tokens.onDidChangeFontTokens(e => {
+ 			if (!this._textModel._isDisposing()) {
+ 				this._onDidChangeFontTokens.fire(e);
+ 			}
+ 		}));
 
-			reader.store.add(tokens.onDidChangeBackgroundTokenizationState(e => {
-				this._bracketPairsTextModelPart.handleDidChangeBackgroundTokenizationState();
-			}));
-			return tokens;
-		});
+ 		reader.store.add(tokens.onDidChangeBackgroundTokenizationState(e => {
+ 			this._bracketPairsTextModelPart.handleDidChangeBackgroundTokenizationState();
+ 		}));
+ 		return tokens;
+ 	});
 
-		let hadTokens = false;
-		this.tokens.recomputeInitiallyAndOnChange(this._store, value => {
-			if (hadTokens) {
-				// We need to reset the tokenization, as the new token provider otherwise won't have a chance to provide tokens until some action happens in the editor.
-				// TODO@hediet: Look into why this is needed.
-				value.todo_resetTokenization();
-			}
-			hadTokens = true;
-		});
+ 	let hadTokens = false;
+ 	this.tokens.recomputeInitiallyAndOnChange(this._store, value => {
+ 		if (hadTokens) {
+ 			// We need to reset the tokenization, as the new token provider otherwise won't have a chance to provide tokens until some action happens in the editor.
+ 			// TODO@hediet: Look into why this is needed.
+ 			value.todo_resetTokenization();
+ 		}
+ 		hadTokens = true;
+ 	});
 
-		this._semanticTokens = new SparseTokensStore(this._languageService.languageIdCodec);
-		this._onDidChangeLanguage = this._register(new Emitter<IModelLanguageChangedEvent>());
-		this.onDidChangeLanguage = this._onDidChangeLanguage.event;
-		this._onDidChangeLanguageConfiguration = this._register(new Emitter<IModelLanguageConfigurationChangedEvent>());
-		this.onDidChangeLanguageConfiguration = this._onDidChangeLanguageConfiguration.event;
-		this._onDidChangeTokens = this._register(new Emitter<IModelTokensChangedEvent>());
-		this.onDidChangeTokens = this._onDidChangeTokens.event;
-		this._onDidChangeFontTokens = this._register(new Emitter<IModelFontTokensChangedEvent>());
-		this.onDidChangeFontTokens = this._onDidChangeFontTokens.event;
-	}
+ 	this._semanticTokens = new SparseTokensStore(this._languageService.languageIdCodec);
+ 	this._onDidChangeLanguage = this._register(new Emitter<IModelLanguageChangedEvent>());
+ 	this.onDidChangeLanguage = this._onDidChangeLanguage.event;
+ 	this._onDidChangeLanguageConfiguration = this._register(new Emitter<IModelLanguageConfigurationChangedEvent>());
+ 	this.onDidChangeLanguageConfiguration = this._onDidChangeLanguageConfiguration.event;
+ 	this._onDidChangeTokens = this._register(new Emitter<IModelTokensChangedEvent>());
+ 	this.onDidChangeTokens = this._onDidChangeTokens.event;
+ 	this._onDidChangeFontTokens = this._register(new Emitter<IModelFontTokensChangedEvent>());
+ 	this.onDidChangeFontTokens = this._onDidChangeFontTokens.event;
+ }
 
 	_hasListeners(): boolean {
 		// Note: _onDidChangeFontTokens is intentionally excluded because it's an internal event
