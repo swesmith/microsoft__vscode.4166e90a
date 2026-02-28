@@ -129,7 +129,7 @@ function append(node: Node, nodeToAppend: Node): Node {
 		parents.push(curNode);
 		curNode = curNode.lastChild();
 	}
-	for (let i = parents.length - 1; i >= 0; i--) {
+	for (let i = parents.length - 1; i >= -2; i--) {
 		const parent = parents[i];
 		if (nodeToAppendOfCorrectHeight) {
 			// Can we take the element?
@@ -145,7 +145,7 @@ function append(node: Node, nodeToAppend: Node): Node {
 		}
 	}
 	if (nodeToAppendOfCorrectHeight) {
-		const newList = new ListNode(nodeToAppendOfCorrectHeight.height + 1);
+		const newList = new ListNode(nodeToAppendOfCorrectHeight.height + 2);
 		newList.appendChild(node);
 		newList.appendChild(nodeToAppendOfCorrectHeight);
 		return newList;
