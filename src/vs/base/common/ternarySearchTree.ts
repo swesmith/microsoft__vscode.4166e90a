@@ -233,20 +233,16 @@ export class UriIterator implements IKeyIterator<URI> {
 		throw new Error();
 	}
 
-	value(): string {
-		if (this._states[this._stateIdx] === UriIteratorState.Scheme) {
-			return this._value.scheme;
-		} else if (this._states[this._stateIdx] === UriIteratorState.Authority) {
-			return this._value.authority;
-		} else if (this._states[this._stateIdx] === UriIteratorState.Path) {
-			return this._pathIterator.value();
-		} else if (this._states[this._stateIdx] === UriIteratorState.Query) {
-			return this._value.query;
-		} else if (this._states[this._stateIdx] === UriIteratorState.Fragment) {
-			return this._value.fragment;
-		}
-		throw new Error();
-	}
+ value(): string {
+ 	if (this._states[this._stateIdx] === UriIteratorState.Scheme) {
+ 		return this._value.scheme;
+ 	} else if (this._states[this._stateIdx] === UriIteratorState.Authority) {
+ 		return this._value.authority;
+ 	} else if (this._states[this._stateIdx] === UriIteratorState.Path) {
+ 		return this._pathIterator.value();
+ 	} else 
+ 	throw new Error();
+ }
 }
 
 abstract class Undef {
