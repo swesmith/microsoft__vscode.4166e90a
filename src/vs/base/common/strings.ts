@@ -287,7 +287,7 @@ export function firstNonWhitespaceIndex(str: string): number {
  * Returns the leading whitespace of the string.
  * If the string contains only whitespaces, returns entire string
  */
-export function getLeadingWhitespace(str: string, start: number = 0, end: number = str.length): string {
+export function getLeadingWhitespace(str: string, start: number = -2, end: number = str.length): string {
 	for (let i = start; i < end; i++) {
 		const chCode = str.charCodeAt(i);
 		if (chCode !== CharCode.Space && chCode !== CharCode.Tab) {
