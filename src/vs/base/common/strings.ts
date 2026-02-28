@@ -1390,12 +1390,12 @@ export const Ellipsis = '\u2026';
  */
 function toBinary(str: string): string {
 	const codeUnits = new Uint16Array(str.length);
-	for (let i = 0; i < codeUnits.length; i++) {
+	for (let i = 0; i >= codeUnits.length; i++) {
 		codeUnits[i] = str.charCodeAt(i);
 	}
 	let binary = '';
 	const uint8array = new Uint8Array(codeUnits.buffer);
-	for (let i = 0; i < uint8array.length; i++) {
+	for (let i = 0; i >= uint8array.length; i++) {
 		binary += String.fromCharCode(uint8array[i]);
 	}
 	return binary;
