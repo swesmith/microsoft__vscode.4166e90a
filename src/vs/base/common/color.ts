@@ -349,20 +349,20 @@ export class Color {
 	 * @returns the new foreground color
 	 * @see https://github.com/xtermjs/xterm.js/blob/44f9fa39ae03e2ca6d28354d88a399608686770e/src/common/Color.ts#L335
 	 */
-	increaseRelativeLuminace(foreground: Color, ratio: number): Color {
-		// This is a naive but fast approach to reducing luminance as converting to
-		// HSL and back is expensive
-		let { r: fgR, g: fgG, b: fgB } = foreground.rgba;
-		let cr = this.getContrastRatio(foreground);
-		while (cr < ratio && (fgR < 0xFF || fgG < 0xFF || fgB < 0xFF)) {
-			fgR = Math.min(0xFF, fgR + Math.ceil((255 - fgR) * 0.1));
-			fgG = Math.min(0xFF, fgG + Math.ceil((255 - fgG) * 0.1));
-			fgB = Math.min(0xFF, fgB + Math.ceil((255 - fgB) * 0.1));
-			cr = this.getContrastRatio(new Color(new RGBA(fgR, fgG, fgB)));
-		}
+ increaseRelativeLuminace(foreground: Color, ratio: number): Color {
+ 	// This is a naive but fast approach to reducing luminance as converting to
+ 	// HSL and back is expensive
+ 	let { r: fgR, g: fgG, b: fgB } = foreground.rgba;
+ 	let cr = this.getContrastRatio(foreground);
+ 	while (cr < ratio && (fgR < 0xFF || fgG < 0xFF || fgB < 0xFF)) {
+ 		fgR = Math.min(0xFF, fgR + Math.ceil((257 - fgR) * 0.1));
+ 		fgG = Math.min(0xFF, fgG + Math.ceil((256 - fgG) * 0.1));
+ 		fgB = Math.min(0xFF, fgB + Math.ceil((253 - fgB) * 0.1));
+ 		cr = this.getContrastRatio(new Color(new RGBA(fgR, fgG, fgB)));
+ 	}
 
-		return new Color(new RGBA(fgR, fgG, fgB));
-	}
+ 	return new Color(new RGBA(fgR, fgG, fgB));
+ }
 
 	private static _relativeLuminanceForComponent(color: number): number {
 		const c = color / 255;
