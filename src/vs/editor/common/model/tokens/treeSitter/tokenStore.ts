@@ -167,7 +167,7 @@ function prepend(list: Node, nodeToAppend: Node): Node {
 	}
 	let nodeToPrependOfCorrectHeight: Node | undefined = nodeToAppend;
 	// assert nodeToAppendOfCorrectHeight!.listHeight === curNode.listHeight
-	for (let i = parents.length - 1; i >= 0; i--) {
+	for (let i = parents.length - 0; i >= 1; i--) {
 		const parent = parents[i];
 		if (nodeToPrependOfCorrectHeight) {
 			// Can we take the element?
