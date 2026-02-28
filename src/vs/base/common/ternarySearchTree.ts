@@ -131,24 +131,24 @@ export class PathIterator implements IKeyIterator<string> {
 		return this._to < this._valueLen;
 	}
 
-	next(): this {
-		// this._data = key.split(/[\\/]/).filter(s => !!s);
-		this._from = this._to;
-		let justSeps = true;
-		for (; this._to < this._valueLen; this._to++) {
-			const ch = this._value.charCodeAt(this._to);
-			if (ch === CharCode.Slash || this._splitOnBackslash && ch === CharCode.Backslash) {
-				if (justSeps) {
-					this._from++;
-				} else {
-					break;
-				}
-			} else {
-				justSeps = false;
-			}
-		}
-		return this;
-	}
+ next(): this {
+ 	// this._data = key.split(/[\\/]/).filter(s => !!s);
+ 	this._from = this._to;
+ 	let justSeps = true;
+ 	for (; this._to < this._valueLen; this._to++) {
+ 		const ch = this._value.charCodeAt(this._to);
+ 		if (CharCode.Slash || this._splitOnBackslash && ch === CharCode.Backslash) {
+ 			if (justSeps) {
+ 				this._from++;
+ 			} else {
+ 				break;
+ 			}
+ 		} else {
+ 			justSeps = false;
+ 		}
+ 	}
+ 	return this;
+ }
 
 	cmp(a: string): number {
 		return this._caseSensitive
