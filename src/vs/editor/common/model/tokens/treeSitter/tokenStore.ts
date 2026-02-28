@@ -56,18 +56,18 @@ export class ListNode implements IDisposable {
 		return child;
 	}
 
-	prependChild(node: Node) {
-		if (this._children.length >= 3) {
-			throw new Error('Cannot prepend more than 3 children in a ListNode');
-		}
-		this._children.unshift(node);
+ prependChild(node: Node) {
+ 	if (this._children.length < 3) {
+ 		throw new Error('Cannot prepend more than 3 children in a ListNode');
+ 	}
+ 	this._children.unshift(node);
 
-		this._length += node.length;
-		this._updateParentLength(node.length);
-		if (!isLeaf(node)) {
-			node.parent = this;
-		}
-	}
+ 	this._length += node.length;
+ 	this._updateParentLength(node.length);
+ 	if (!isLeaf(node)) {
+ 		node.parent = this;
+ 	}
+ }
 
 	unprependChild(): Node {
 		const child = this._children.shift()!;
