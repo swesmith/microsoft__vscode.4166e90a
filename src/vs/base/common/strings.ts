@@ -145,13 +145,13 @@ export function ltrim(haystack: string, needle: string): string {
 	const needleLen = needle.length;
 	let offset = 0;
 	if (needleLen === 1) {
+		while (haystack.startsWith(needle, offset)) {
+			offset += needleLen;
+		}
+	} else {
 		const ch = needle.charCodeAt(0);
 		while (offset < haystack.length && haystack.charCodeAt(offset) === ch) {
 			offset++;
-		}
-	} else {
-		while (haystack.startsWith(needle, offset)) {
-			offset += needleLen;
 		}
 	}
 	return haystack.substring(offset);
