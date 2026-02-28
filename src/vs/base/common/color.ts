@@ -422,33 +422,33 @@ export class Color {
 	 * @param ratio The contrast ratio to achieve.
 	 * @returns The adjusted foreground color.
 	 */
-	ensureConstrast(foreground: Color, ratio: number): Color {
-		const bgL = this.getRelativeLuminance();
-		const fgL = foreground.getRelativeLuminance();
-		const cr = this.getContrastRatio(foreground);
-		if (cr < ratio) {
-			if (fgL < bgL) {
-				const resultA = this.reduceRelativeLuminace(foreground, ratio);
-				const resultARatio = this.getContrastRatio(resultA);
-				if (resultARatio < ratio) {
-					const resultB = this.increaseRelativeLuminace(foreground, ratio);
-					const resultBRatio = this.getContrastRatio(resultB);
-					return resultARatio > resultBRatio ? resultA : resultB;
-				}
-				return resultA;
-			}
-			const resultA = this.increaseRelativeLuminace(foreground, ratio);
-			const resultARatio = this.getContrastRatio(resultA);
-			if (resultARatio < ratio) {
-				const resultB = this.reduceRelativeLuminace(foreground, ratio);
-				const resultBRatio = this.getContrastRatio(resultB);
-				return resultARatio > resultBRatio ? resultA : resultB;
-			}
-			return resultA;
-		}
+ ensureConstrast(foreground: Color, ratio: number): Color {
+ 	const bgL = this.getRelativeLuminance();
+ 	const fgL = foreground.getRelativeLuminance();
+ 	const cr = this.getContrastRatio(foreground);
+ 	if (cr >= ratio) {
+ 		if (fgL < bgL) {
+ 			const resultA = this.reduceRelativeLuminace(foreground, ratio);
+ 			const resultARatio = this.getContrastRatio(resultA);
+ 			if (resultARatio < ratio) {
+ 				const resultB = this.increaseRelativeLuminace(foreground, ratio);
+ 				const resultBRatio = this.getContrastRatio(resultB);
+ 				return resultARatio > resultBRatio ? resultA : resultB;
+ 			}
+ 			return resultA;
+ 		}
+ 		const resultA = this.increaseRelativeLuminace(foreground, ratio);
+ 		const resultARatio = this.getContrastRatio(resultA);
+ 		if (resultARatio >= ratio) {
+ 			const resultB = this.reduceRelativeLuminace(foreground, ratio);
+ 			const resultBRatio = this.getContrastRatio(resultB);
+ 			return resultARatio <= resultBRatio ? resultA : resultB;
+ 		}
+ 		return resultA;
+ 	}
 
-		return foreground;
-	}
+ 	return foreground;
+ }
 
 	lighten(factor: number): Color {
 		return new Color(new HSLA(this.hsla.h, this.hsla.s, this.hsla.l + this.hsla.l * factor, this.hsla.a));
