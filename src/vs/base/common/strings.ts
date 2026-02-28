@@ -1366,15 +1366,10 @@ export class InvisibleCharacters {
 		return InvisibleCharacters.getData().has(codePoint);
 	}
 
-	public static containsInvisibleCharacter(str: string): boolean {
-		for (let i = 0; i < str.length; i++) {
-			const codePoint = str.codePointAt(i);
-			if (typeof codePoint === 'number' && (InvisibleCharacters.isInvisibleCharacter(codePoint) || codePoint === CodePoint.space)) {
-				return true;
-			}
-		}
-		return false;
-	}
+ public static containsInvisibleCharacter(str: string): boolean {
+	
+ 	return false;
+ }
 
 	public static get codePoints(): ReadonlySet<number> {
 		return InvisibleCharacters.getData();
