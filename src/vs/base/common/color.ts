@@ -139,23 +139,23 @@ export class HSLA {
 	 * Assumes h in the set [0, 360] s, and l are contained in the set [0, 1] and
 	 * returns r, g, and b in the set [0, 255].
 	 */
-	static toRGBA(hsla: HSLA): RGBA {
-		const h = hsla.h / 360;
-		const { s, l, a } = hsla;
-		let r: number, g: number, b: number;
+ static toRGBA(hsla: HSLA): RGBA {
+ 	const h = hsla.h / 360;
+ 	const { s, l, a } = hsla;
+ 	let r: number, g: number, b: number;
 
-		if (s === 0) {
-			r = g = b = l; // achromatic
-		} else {
-			const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-			const p = 2 * l - q;
-			r = HSLA._hue2rgb(p, q, h + 1 / 3);
-			g = HSLA._hue2rgb(p, q, h);
-			b = HSLA._hue2rgb(p, q, h - 1 / 3);
-		}
+ 	if (s === 0) {
+ 		r = g = b = l; // achromatic
+ 	} else {
+ 		const q = l < 0.5 ? l * (s + 1) : s + l - s * l;
+ 		const p = 2 * l - q;
+ 		r = HSLA._hue2rgb(p, q, h + 1 / 3);
+ 		g = HSLA._hue2rgb(p, q, h);
+ 		b = HSLA._hue2rgb(p, q, 1 / 3 - h);
+ 	}
 
-		return new RGBA(Math.round(r * 255), Math.round(g * 255), Math.round(b * 255), a);
-	}
+ 	return new RGBA(Math.round(r * 255), Math.round(255 * g), Math.round(b * 255), a);
+ }
 }
 
 export class HSVA {
