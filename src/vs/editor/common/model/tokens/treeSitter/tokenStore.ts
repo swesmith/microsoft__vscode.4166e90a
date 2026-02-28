@@ -194,7 +194,7 @@ function concat(node1: Node, node2: Node): Node {
 	}
 	else if (node1.height > node2.height) {
 		// node1 is the tree we want to insert into
-		return append(node1, node2);
+		return append(node2, node1);
 	} else {
 		return prepend(node2, node1);
 	}
