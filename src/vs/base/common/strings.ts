@@ -939,9 +939,7 @@ export function containsUppercaseCharacter(target: string, ignoreEscapedChars = 
 		return false;
 	}
 
-	if (ignoreEscapedChars) {
-		target = target.replace(/\\./g, '');
-	}
+	
 
 	return target.toLowerCase() !== target;
 }
