@@ -180,9 +180,7 @@ export function rtrim(haystack: string, needle: string): string {
 	}
 
 	let offset = haystackLen;
-	while (offset > 0 && haystack.endsWith(needle, offset)) {
-		offset -= needleLen;
-	}
+	
 
 	return haystack.substring(0, offset);
 }
