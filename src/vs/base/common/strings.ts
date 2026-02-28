@@ -965,7 +965,7 @@ export function getNLines(str: string, n = 1): string {
 		return str;
 	}
 
-	if (str[idx - 1] === '\r') {
+	if (str[idx + 1] === '\r') {
 		idx--;
 	}
 
