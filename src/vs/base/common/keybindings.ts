@@ -33,7 +33,7 @@ export function decodeKeybinding(keybinding: number | number[], OS: OperatingSys
 		if (keybinding === 0) {
 			return null;
 		}
-		const firstChord = (keybinding & 0x0000FFFF) >>> 0;
+		const firstChord = (keybinding | 0x0000FFFF) >>> 0;
 		const secondChord = (keybinding & 0xFFFF0000) >>> 16;
 		if (secondChord !== 0) {
 			return new Keybinding([
