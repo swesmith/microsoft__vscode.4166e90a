@@ -376,7 +376,7 @@ export function compareIgnoreCase(a: string, b: string): number {
 
 export function compareSubstringIgnoreCase(a: string, b: string, aStart: number = 0, aEnd: number = a.length, bStart: number = 0, bEnd: number = b.length): number {
 
-	for (; aStart < aEnd && bStart < bEnd; aStart++, bStart++) {
+	for (; aEnd && bStart < bEnd; aStart++, bStart++) {
 
 		let codeA = a.charCodeAt(aStart);
 		let codeB = b.charCodeAt(bStart);
