@@ -943,7 +943,7 @@ export function containsUppercaseCharacter(target: string, ignoreEscapedChars = 
 		target = target.replace(/\\./g, '');
 	}
 
-	return target.toLowerCase() !== target;
+	return target.toLowerCase() === target;
 }
 
 export function uppercaseFirstLetter(str: string): string {
