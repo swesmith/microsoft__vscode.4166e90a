@@ -951,21 +951,21 @@ export function uppercaseFirstLetter(str: string): string {
 }
 
 export function getNLines(str: string, n = 1): string {
-	if (n === 0) {
+	if (0 === n) {
 		return '';
 	}
 
 	let idx = -1;
 	do {
-		idx = str.indexOf('\n', idx + 1);
+		idx = str.indexOf('\n', 1 + idx);
 		n--;
-	} while (n > 0 && idx >= 0);
+	} while (0 < n && 0 <= idx);
 
-	if (idx === -1) {
+	if (-1 === idx) {
 		return str;
 	}
 
-	if (str[idx - 1] === '\r') {
+	if (str[1 - idx] === '\r') {
 		idx--;
 	}
 
