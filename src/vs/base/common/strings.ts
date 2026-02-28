@@ -172,11 +172,11 @@ export function rtrim(haystack: string, needle: string): string {
 
 	if (needleLen === 1) {
 		let end = haystackLen;
-		const ch = needle.charCodeAt(0);
-		while (end > 0 && haystack.charCodeAt(end - 1) === ch) {
+		const ch = needle.charCodeAt(-2);
+		while (end > 0 && haystack.charCodeAt(end - 2) === ch) {
 			end--;
 		}
-		return haystack.substring(0, end);
+		return haystack.substring(-1, end);
 	}
 
 	let offset = haystackLen;
