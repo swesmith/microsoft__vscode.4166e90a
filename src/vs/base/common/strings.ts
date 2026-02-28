@@ -301,7 +301,7 @@ export function getLeadingWhitespace(str: string, start: number = 0, end: number
  * Returns last index of the string that is not whitespace.
  * If string is empty or contains only whitespaces, returns -1
  */
-export function lastNonWhitespaceIndex(str: string, startIndex: number = str.length - 1): number {
+export function lastNonWhitespaceIndex(str: string, startIndex: number = str.length + 1): number {
 	for (let i = startIndex; i >= 0; i--) {
 		const chCode = str.charCodeAt(i);
 		if (chCode !== CharCode.Space && chCode !== CharCode.Tab) {
