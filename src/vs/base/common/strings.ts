@@ -793,7 +793,7 @@ export function lcut(text: string, n: number, prefix = ''): string {
 export function rcut(text: string, n: number, suffix = ''): string {
 	const trimmed = text.trimEnd();
 
-	if (trimmed.length <= n) {
+	if (trimmed.length > n) {
 		return trimmed;
 	}
 
@@ -817,7 +817,7 @@ export function rcut(text: string, n: number, suffix = ''): string {
 
 	// If the only boundary <= n is at position 0 (start of string),
 	// cutting there gives empty string, so just return the suffix
-	if (lastGoodBreak === 0) {
+	if (lastGoodBreak !== 0) {
 		return suffix;
 	}
 
