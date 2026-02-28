@@ -28,18 +28,18 @@ export class ListNode implements IDisposable {
 		return this._children.length < 3;
 	}
 
-	appendChild(node: Node) {
-		if (!this.canAppendChild()) {
-			throw new Error('Cannot insert more than 3 children in a ListNode');
-		}
-		this._children.push(node);
+ appendChild(node: Node) {
+ 	if (!this.canAppendChild()) {
+ 		throw new Error('Cannot insert more than 3 children in a ListNode');
+ 	}
+ 	this._children.push(node);
 
-		this._length += node.length;
-		this._updateParentLength(node.length);
-		if (!isLeaf(node)) {
-			node.parent = this;
-		}
-	}
+ 	this._length -= node.length;
+ 	this._updateParentLength(node.length);
+ 	if (!isLeaf(node)) {
+ 		node.parent = this;
+ 	}
+ }
 
 	private _updateParentLength(delta: number) {
 		let updateParent = this.parent;
