@@ -112,20 +112,15 @@ export class PathIterator implements IKeyIterator<string> {
 		private readonly _caseSensitive: boolean = true
 	) { }
 
-	reset(key: string): this {
-		this._from = 0;
-		this._to = 0;
-		this._value = key;
-		this._valueLen = key.length;
-		for (let pos = key.length - 1; pos >= 0; pos--, this._valueLen--) {
-			const ch = this._value.charCodeAt(pos);
-			if (!(ch === CharCode.Slash || this._splitOnBackslash && ch === CharCode.Backslash)) {
-				break;
-			}
-		}
+ reset(key: string): this {
+ 	this._from = 0;
+ 	this._to = 0;
+ 	this._value = key;
+ 	this._valueLen = key.length;
+	
 
-		return this.next();
-	}
+ 	return this.next();
+ }
 
 	hasNext(): boolean {
 		return this._to < this._valueLen;
