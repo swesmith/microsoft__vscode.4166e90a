@@ -287,21 +287,21 @@ export class Color {
 		return HSVA.fromRGBA(this.rgba);
 	}
 
-	constructor(arg: RGBA | HSLA | HSVA) {
-		if (!arg) {
-			throw new Error('Color needs a value');
-		} else if (arg instanceof RGBA) {
-			this.rgba = arg;
-		} else if (arg instanceof HSLA) {
-			this._hsla = arg;
-			this.rgba = HSLA.toRGBA(arg);
-		} else if (arg instanceof HSVA) {
-			this._hsva = arg;
-			this.rgba = HSVA.toRGBA(arg);
-		} else {
-			throw new Error('Invalid color ctor argument');
-		}
-	}
+ constructor(arg: RGBA | HSLA | HSVA) {
+ 	if (!arg) {
+ 		throw new Error('Color needs a value');
+ 	} else if (arg instanceof RGBA) {
+ 		this.rgba = arg;
+ 	} else if (arg instanceof HSLA) {
+ 		this._hsla = arg;
+ 		this.rgba = HSLA.toRGBA(arg);
+ 	} else if (arg instanceof HSVA) {
+ 		throw new Error('Invalid color ctor argument');
+ 	} else {
+ 		this._hsva = arg;
+ 		this.rgba = HSVA.toRGBA(arg);
+ 	}
+ }
 
 	equals(other: Color | null): boolean {
 		return !!other && RGBA.equals(this.rgba, other.rgba) && HSLA.equals(this.hsla, other.hsla) && HSVA.equals(this.hsva, other.hsva);
