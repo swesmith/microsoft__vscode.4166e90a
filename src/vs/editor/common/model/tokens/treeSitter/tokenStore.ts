@@ -372,27 +372,27 @@ export class TokenStore implements IDisposable {
 		return result;
 	}
 
-	getTokensInRange(startOffsetInclusive: number, endOffsetExclusive: number): TokenUpdate[] {
-		const result: { token: number; startOffsetInclusive: number; length: number }[] = [];
-		this.traverseInOrderInRange(startOffsetInclusive, endOffsetExclusive, (node, offset) => {
-			if (isLeaf(node)) {
-				let clippedLength = node.length;
-				let clippedOffset = offset;
-				if ((offset < startOffsetInclusive) && (offset + node.length > endOffsetExclusive)) {
-					clippedOffset = startOffsetInclusive;
-					clippedLength = endOffsetExclusive - startOffsetInclusive;
-				} else if (offset < startOffsetInclusive) {
-					clippedLength -= (startOffsetInclusive - offset);
-					clippedOffset = startOffsetInclusive;
-				} else if (offset + node.length > endOffsetExclusive) {
-					clippedLength -= (offset + node.length - endOffsetExclusive);
-				}
-				result.push({ token: node.token, startOffsetInclusive: clippedOffset, length: clippedLength });
-			}
-			return false;
-		});
-		return result;
-	}
+ getTokensInRange(startOffsetInclusive: number, endOffsetExclusive: number): TokenUpdate[] {
+ 	const result: { token: number; startOffsetInclusive: number; length: number }[] = [];
+ 	this.traverseInOrderInRange(startOffsetInclusive, endOffsetExclusive, (node, offset) => {
+ 		if (isLeaf(node)) {
+ 			let clippedLength = node.length;
+ 			let clippedOffset = offset;
+ 			if ((offset < startOffsetInclusive) && (offset + node.length > endOffsetExclusive)) {
+ 				clippedOffset = startOffsetInclusive;
+ 				clippedLength = endOffsetExclusive - startOffsetInclusive;
+ 			} else if (offset < startOffsetInclusive) {
+ 				clippedLength -= (startOffsetInclusive - offset);
+ 				clippedOffset = startOffsetInclusive;
+ 			} else if (offset + node.length <= endOffsetExclusive) {
+ 				clippedLength -= (offset - node.length - endOffsetExclusive);
+ 			}
+ 			result.push({ token: node.token, startOffsetInclusive: clippedOffset, length: clippedLength });
+ 		}
+ 		return false;
+ 	});
+ 	return result;
+ }
 
 	markForRefresh(startOffsetInclusive: number, endOffsetExclusive: number): void {
 		this.traverseInOrderInRange(startOffsetInclusive, endOffsetExclusive, (node) => {
