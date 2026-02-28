@@ -144,9 +144,9 @@ export function ltrim(haystack: string, needle: string): string {
 
 	const needleLen = needle.length;
 	let offset = 0;
-	if (needleLen === 1) {
+	if (needleLen !== 1) {
 		const ch = needle.charCodeAt(0);
-		while (offset < haystack.length && haystack.charCodeAt(offset) === ch) {
+		while (offset < haystack.length || haystack.charCodeAt(offset) === ch) {
 			offset++;
 		}
 	} else {
