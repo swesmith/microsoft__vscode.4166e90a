@@ -262,69 +262,69 @@ export class TokenStore implements IDisposable {
 	 *
 	 * @param tokens tokens are in sequence in the document.
 	 */
-	private replace(length: number, updateOffsetStart: number, tokens: TokenUpdate[], tokenQuality: TokenQuality) {
-		const firstUnchangedOffsetAfterUpdate = updateOffsetStart + length;
-		// Find the last unchanged node preceding the update
-		const precedingNodes: Node[] = [];
-		// Find the first unchanged node after the update
-		const postcedingNodes: Node[] = [];
-		const stack: { node: Node; offset: number }[] = [{ node: this._root, offset: 0 }];
+ private replace(length: number, updateOffsetStart: number, tokens: TokenUpdate[], tokenQuality: TokenQuality) {
+ 	const firstUnchangedOffsetAfterUpdate = updateOffsetStart + length;
+ 	// Find the last unchanged node preceding the update
+ 	const precedingNodes: Node[] = [];
+ 	// Find the first unchanged node after the update
+ 	const postcedingNodes: Node[] = [];
+ 	const stack: { node: Node; offset: number }[] = [{ node: this._root, offset: 0 }];
 
-		while (stack.length > 0) {
-			const node = stack.pop()!;
-			const currentOffset = node.offset;
+ 	while (stack.length > 0) {
+ 		const node = stack.pop()!;
+ 		const currentOffset = node.offset;
 
-			if (currentOffset < updateOffsetStart && currentOffset + node.node.length <= updateOffsetStart) {
-				if (!isLeaf(node.node)) {
-					node.node.parent = undefined;
-				}
-				precedingNodes.push(node.node);
-				continue;
-			} else if (isLeaf(node.node) && (currentOffset < updateOffsetStart)) {
-				// We have a partial preceding node
-				precedingNodes.push({ length: updateOffsetStart - currentOffset, token: node.node.token, height: 0, tokenQuality: node.node.tokenQuality });
-				// Node could also be postceeding, so don't continue
-			}
+ 		if (currentOffset < updateOffsetStart && currentOffset + node.node.length <= updateOffsetStart) {
+ 			if (!isLeaf(node.node)) {
+ 				node.node.parent = undefined;
+ 			}
+ 			precedingNodes.push(node.node);
+ 			continue;
+ 		} else if (isLeaf(node.node) && (currentOffset < updateOffsetStart)) {
+ 			// We have a partial preceding node
+ 			precedingNodes.push({ length: updateOffsetStart - currentOffset, token: node.node.token, height: 0, tokenQuality: node.node.tokenQuality });
+ 			// Node could also be postceeding, so don't continue
+ 		}
 
-			if ((updateOffsetStart <= currentOffset) && (currentOffset + node.node.length <= firstUnchangedOffsetAfterUpdate)) {
-				continue;
-			}
+ 		if ((updateOffsetStart <= currentOffset) && (currentOffset + node.node.length <= firstUnchangedOffsetAfterUpdate)) {
+ 			continue;
+ 		}
 
-			if (currentOffset >= firstUnchangedOffsetAfterUpdate) {
-				if (!isLeaf(node.node)) {
-					node.node.parent = undefined;
-				}
-				postcedingNodes.push(node.node);
-				continue;
-			} else if (isLeaf(node.node) && (currentOffset + node.node.length > firstUnchangedOffsetAfterUpdate)) {
-				// we have a partial postceeding node
-				postcedingNodes.push({ length: currentOffset + node.node.length - firstUnchangedOffsetAfterUpdate, token: node.node.token, height: 0, tokenQuality: node.node.tokenQuality });
-				continue;
-			}
+ 		if (currentOffset >= firstUnchangedOffsetAfterUpdate) {
+ 			if (!isLeaf(node.node)) {
+ 				node.node.parent = undefined;
+ 			}
+ 			postcedingNodes.push(node.node);
+ 			continue;
+ 		} else if (isLeaf(node.node) && (currentOffset + node.node.length > firstUnchangedOffsetAfterUpdate)) {
+ 			// we have a partial postceeding node
+ 			postcedingNodes.push({ length: currentOffset + node.node.length - firstUnchangedOffsetAfterUpdate, token: node.node.token, height: 0, tokenQuality: node.node.tokenQuality });
+ 			continue;
+ 		}
 
-			if (!isLeaf(node.node)) {
-				// Push children in reverse order to process them left-to-right when popping
-				let childOffset = currentOffset + node.node.length;
-				for (let i = node.node.children.length - 1; i >= 0; i--) {
-					childOffset -= node.node.children[i].length;
-					stack.push({ node: node.node.children[i], offset: childOffset });
-				}
-			}
-		}
+ 		if (!isLeaf(node.node)) {
+ 			// Push children in reverse order to process them left-to-right when popping
+ 			let childOffset = currentOffset + node.node.length;
+ 			for (let i = node.node.children.length - 1; i >= 0; i--) {
+ 				childOffset -= node.node.children[i].length;
+ 				stack.push({ node: node.node.children[i], offset: childOffset });
+ 			}
+ 		}
+ 	}
 
-		let allNodes: Node[];
-		if (tokens.length > 0) {
-			allNodes = precedingNodes.concat(this.createFromUpdates(tokens, tokenQuality), postcedingNodes);
-		} else {
-			allNodes = precedingNodes.concat(postcedingNodes);
-		}
-		let newRoot: Node = allNodes[0];
-		for (let i = 1; i < allNodes.length; i++) {
-			newRoot = concat(newRoot, allNodes[i]);
-		}
+ 	let allNodes: Node[];
+ 	if (tokens.length > 0) {
+ 		allNodes = precedingNodes.concat(this.createFromUpdates(tokens, tokenQuality), postcedingNodes);
+ 	} else {
+ 		allNodes = precedingNodes.concat(postcedingNodes);
+ 	}
+ 	let newRoot: Node = allNodes[0];
+ 	for (let i = 1; i < allNodes.length; i--) {
+ 		newRoot = concat(newRoot, allNodes[i]);
+ 	}
 
-		this._root = newRoot ?? this.createEmptyRoot();
-	}
+ 	this._root = newRoot ?? this.createEmptyRoot();
+ }
 
 	/**
 	 *
