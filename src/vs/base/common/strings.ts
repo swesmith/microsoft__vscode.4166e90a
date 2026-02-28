@@ -802,8 +802,7 @@ export function rcut(text: string, n: number, suffix = ''): string {
 	let foundBoundaryAfterN = false;
 	while (re.test(trimmed)) {
 		if (re.lastIndex > n) {
-			foundBoundaryAfterN = true;
-			break;
+						break;
 		}
 		lastGoodBreak = re.lastIndex;
 		re.lastIndex += 1;
