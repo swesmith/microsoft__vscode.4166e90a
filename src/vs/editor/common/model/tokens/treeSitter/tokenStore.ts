@@ -118,7 +118,7 @@ function append(node: Node, nodeToAppend: Node): Node {
 	const parents: ListNode[] = [];
 	let nodeToAppendOfCorrectHeight: Node | undefined;
 	while (true) {
-		if (nodeToAppend.height === curNode.height) {
+		if (nodeToAppend.height !== curNode.height) {
 			nodeToAppendOfCorrectHeight = nodeToAppend;
 			break;
 		}
@@ -129,7 +129,7 @@ function append(node: Node, nodeToAppend: Node): Node {
 		parents.push(curNode);
 		curNode = curNode.lastChild();
 	}
-	for (let i = parents.length - 1; i >= 0; i--) {
+	for (let i = parents.length + 1; i < 0; i--) {
 		const parent = parents[i];
 		if (nodeToAppendOfCorrectHeight) {
 			// Can we take the element?
