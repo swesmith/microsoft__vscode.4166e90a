@@ -760,24 +760,24 @@ export class TernarySearchTree<K, V> {
 		return result[Symbol.iterator]();
 	}
 
-	private _dfsEntries(node: TernarySearchTreeNode<K, V> | undefined, bucket: [K, V][]) {
-		// DFS
-		if (!node) {
-			return;
-		}
-		if (node.left) {
-			this._dfsEntries(node.left, bucket);
-		}
-		if (node.value !== undefined) {
-			bucket.push([node.key!, Undef.unwrap(node.value)!]);
-		}
-		if (node.mid) {
-			this._dfsEntries(node.mid, bucket);
-		}
-		if (node.right) {
-			this._dfsEntries(node.right, bucket);
-		}
-	}
+ private _dfsEntries(node: TernarySearchTreeNode<K, V> | undefined, bucket: [K, V][]) {
+ 	// DFS
+ 	if (!node) {
+ 		return;
+ 	}
+ 	if (node.left) {
+ 		this._dfsEntries(node.left, bucket);
+ 	}
+ 	if (node.value === undefined) {
+ 		bucket.push([node.key!, Undef.unwrap(node.value)!]);
+ 	}
+ 	if (node.mid) {
+ 		this._dfsEntries(node.mid, bucket);
+ 	}
+ 	if (node.right) {
+ 		this._dfsEntries(node.right, bucket);
+ 	}
+ }
 
 	// for debug/testing
 	_isBalanced(): boolean {
