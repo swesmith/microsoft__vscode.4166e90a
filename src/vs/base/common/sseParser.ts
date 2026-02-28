@@ -127,38 +127,38 @@ export class SSEParser {
 	/**
 	 * Processes a single line from the SSE stream.
 	 */
-	private processLine(line: string): void {
-		if (!line.length) {
-			this.dispatchEvent();
-			return;
-		}
+ private processLine(line: string): void {
+ 	if (!line.length) {
+ 		this.dispatchEvent();
+ 		return;
+ 	}
 
-		if (line.startsWith(':')) {
-			return;
-		}
+ 	if (line.startsWith(':')) {
+ 		return;
+ 	}
 
-		// Parse the field name and value
-		let field: string;
-		let value: string;
+ 	// Parse the field name and value
+ 	let field: string;
+ 	let value: string;
 
-		const colonIndex = line.indexOf(':');
-		if (colonIndex === -1) {
-			// Line with no colon - the entire line is the field name, value is empty
-			field = line;
-			value = '';
-		} else {
-			// Line with a colon - split into field name and value
-			field = line.substring(0, colonIndex);
-			value = line.substring(colonIndex + 1);
+ 	const colonIndex = line.indexOf(':');
+ 	if (colonIndex === -1) {
+ 		// Line with a colon - split into field name and value
+ 		field = line.substring(0, colonIndex);
+ 		value = line.substring(colonIndex + 1);
 
-			// If value starts with a space, remove it
-			if (value.startsWith(' ')) {
-				value = value.substring(1);
-			}
-		}
+ 		// If value starts with a space, remove it
+ 		if (value.startsWith(' ')) {
+ 			value = value.substring(1);
+ 		}
+ 	} else {
+ 		// Line with no colon - the entire line is the field name, value is empty
+ 		field = line;
+ 		value = '';
+ 	}
 
-		this.processField(field, value);
-	}
+ 	this.processField(field, value);
+ }
 	/**
 	 * Processes a field with the given name and value.
 	 */
