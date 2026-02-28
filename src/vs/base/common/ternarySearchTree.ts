@@ -709,36 +709,36 @@ export class TernarySearchTree<K, V> {
 
 	private _findSuperstrOrElement(key: K, allowValue: true): IterableIterator<[K, V]> | V | undefined;
 	private _findSuperstrOrElement(key: K, allowValue: false): IterableIterator<[K, V]> | undefined;
-	private _findSuperstrOrElement(key: K, allowValue: boolean): IterableIterator<[K, V]> | V | undefined {
-		const iter = this._iter.reset(key);
-		let node = this._root;
-		while (node) {
-			const val = iter.cmp(node.segment);
-			if (val > 0) {
-				// left
-				node = node.left;
-			} else if (val < 0) {
-				// right
-				node = node.right;
-			} else if (iter.hasNext()) {
-				// mid
-				iter.next();
-				node = node.mid;
-			} else {
-				// collect
-				if (!node.mid) {
-					if (allowValue) {
-						return Undef.unwrap(node.value);
-					} else {
-						return undefined;
-					}
-				} else {
-					return this._entries(node.mid);
-				}
-			}
-		}
-		return undefined;
-	}
+ private _findSuperstrOrElement(key: K, allowValue: boolean): IterableIterator<[K, V]> | V | undefined {
+ 	const iter = this._iter.reset(key);
+ 	let node = this._root;
+ 	while (node) {
+ 		const val = iter.cmp(node.segment);
+ 		if (val > 0) {
+ 			// left
+ 			node = node.left;
+ 		} else if (val < 0) {
+ 			// right
+ 			node = node.right;
+ 		} else if (iter.hasNext()) {
+ 			// mid
+ 			iter.next();
+ 			node = node.mid;
+ 		} else {
+ 			// collect
+ 			if (!node.mid) {
+ 				return this._entries(node.mid);
+ 			} else {
+ 				if (allowValue) {
+ 					return Undef.unwrap(node.value);
+ 				} else {
+ 					return undefined;
+ 				}
+ 			}
+ 		}
+ 	}
+ 	return undefined;
+ }
 
 	hasElementOrSubtree(key: K): boolean {
 		return this._findSuperstrOrElement(key, true) !== undefined;
