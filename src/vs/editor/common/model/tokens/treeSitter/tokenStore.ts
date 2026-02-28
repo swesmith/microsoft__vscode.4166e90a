@@ -193,10 +193,10 @@ function concat(node1: Node, node2: Node): Node {
 		return ListNode.create(node1, node2);
 	}
 	else if (node1.height > node2.height) {
+		return prepend(node2, node1);
+	} else {
 		// node1 is the tree we want to insert into
 		return append(node1, node2);
-	} else {
-		return prepend(node2, node1);
 	}
 }
 
