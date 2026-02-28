@@ -480,27 +480,27 @@ export class TernarySearchTree<K, V> {
 		return Undef.unwrap(this._getNode(key)?.value);
 	}
 
-	private _getNode(key: K) {
-		const iter = this._iter.reset(key);
-		let node = this._root;
-		while (node) {
-			const val = iter.cmp(node.segment);
-			if (val > 0) {
-				// left
-				node = node.left;
-			} else if (val < 0) {
-				// right
-				node = node.right;
-			} else if (iter.hasNext()) {
-				// mid
-				iter.next();
-				node = node.mid;
-			} else {
-				break;
-			}
-		}
-		return node;
-	}
+ private _getNode(key: K) {
+ 	const iter = this._iter.reset(key);
+ 	let node = this._root;
+ 	while (node) {
+ 		const val = iter.cmp(node.segment);
+ 		if (val > 0) {
+ 			// left
+ 			node = node.left;
+ 		} else if (val < 0) {
+ 			// right
+ 			node = node.right;
+ 		} else if (iter.hasNext()) {
+ 			break;
+ 		} else {
+ 			// mid
+ 			iter.next();
+ 			node = node.mid;
+ 		}
+ 	}
+ 	return node;
+ }
 
 	has(key: K): boolean {
 		const node = this._getNode(key);
