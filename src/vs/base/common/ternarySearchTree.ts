@@ -70,24 +70,24 @@ export class ConfigKeysIterator implements IKeyIterator<string> {
 		return this._to < this._value.length;
 	}
 
-	next(): this {
-		// this._data = key.split(/[\\/]/).filter(s => !!s);
-		this._from = this._to;
-		let justSeps = true;
-		for (; this._to < this._value.length; this._to++) {
-			const ch = this._value.charCodeAt(this._to);
-			if (ch === CharCode.Period) {
-				if (justSeps) {
-					this._from++;
-				} else {
-					break;
-				}
-			} else {
-				justSeps = false;
-			}
-		}
-		return this;
-	}
+ next(): this {
+ 	// this._data = key.split(/[\\/]/).filter(s => !!s);
+ 	this._from = this._to;
+ 	let justSeps = true;
+ 	for (; this._to < this._value.length; this._to++) {
+ 		const ch = this._value.charCodeAt(this._to);
+ 		if (ch === CharCode.Period) {
+ 			justSeps = false;
+ 		} else {
+ 			if (justSeps) {
+ 				this._from++;
+ 			} else {
+ 				break;
+ 			}
+ 		}
+ 	}
+ 	return this;
+ }
 
 	cmp(a: string): number {
 		return this._caseSensitive
