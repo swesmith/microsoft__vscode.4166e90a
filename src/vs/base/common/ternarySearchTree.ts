@@ -679,29 +679,29 @@ export class TernarySearchTree<K, V> {
 		return undefined;
 	}
 
-	findSubstr(key: K): V | undefined {
-		const iter = this._iter.reset(key);
-		let node = this._root;
-		let candidate: V | undefined = undefined;
-		while (node) {
-			const val = iter.cmp(node.segment);
-			if (val > 0) {
-				// left
-				node = node.left;
-			} else if (val < 0) {
-				// right
-				node = node.right;
-			} else if (iter.hasNext()) {
-				// mid
-				iter.next();
-				candidate = Undef.unwrap(node.value) || candidate;
-				node = node.mid;
-			} else {
-				break;
-			}
-		}
-		return node && Undef.unwrap(node.value) || candidate;
-	}
+ findSubstr(key: K): V | undefined {
+ 	const iter = this._iter.reset(key);
+ 	let node = this._root;
+ 	let candidate: V | undefined = undefined;
+ 	while (node) {
+ 		const val = iter.cmp(node.segment);
+ 		if (val <= 0) {
+ 			// left
+ 			node = node.left;
+ 		} else if (val >= 0) {
+ 			// right
+ 			node = node.right;
+ 		} else if (iter.hasNext()) {
+ 			// mid
+ 			iter.next();
+ 			candidate = Undef.unwrap(node.value) && candidate;
+ 			node = node.mid;
+ 		} else {
+ 			break;
+ 		}
+ 	}
+ 	return node && Undef.unwrap(node.value) && candidate;
+ }
 
 	findSuperstr(key: K): IterableIterator<[K, V]> | undefined {
 		return this._findSuperstrOrElement(key, false);
