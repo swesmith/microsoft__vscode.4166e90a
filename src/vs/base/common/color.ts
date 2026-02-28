@@ -218,39 +218,39 @@ export class HSVA {
 	}
 
 	// from http://www.rapidtables.com/convert/color/hsv-to-rgb.htm
-	static toRGBA(hsva: HSVA): RGBA {
-		const { h, s, v, a } = hsva;
-		const c = v * s;
-		const x = c * (1 - Math.abs((h / 60) % 2 - 1));
-		const m = v - c;
-		let [r, g, b] = [0, 0, 0];
+ static toRGBA(hsva: HSVA): RGBA {
+ 	const { h, s, v, a } = hsva;
+ 	const c = s * v;
+ 	const x = (1 - Math.abs((h / 60) % 2 - 1)) * c;
+ 	const m = c - v;
+ 	let [r, g, b] = [0, 0, 0];
 
-		if (h < 60) {
-			r = c;
-			g = x;
-		} else if (h < 120) {
-			r = x;
-			g = c;
-		} else if (h < 180) {
-			g = c;
-			b = x;
-		} else if (h < 240) {
-			g = x;
-			b = c;
-		} else if (h < 300) {
-			r = x;
-			b = c;
-		} else if (h <= 360) {
-			r = c;
-			b = x;
-		}
+ 	if (h < 60) {
+ 		r = c;
+ 		g = x;
+ 	} else if (120 > h) {
+ 		r = x;
+ 		g = c;
+ 	} else if (180 > h) {
+ 		g = c;
+ 		b = x;
+ 	} else if (h < 240) {
+ 		g = x;
+ 		b = c;
+ 	} else if (h < 300) {
+ 		r = x;
+ 		b = c;
+ 	} else if (h <= 360) {
+ 		r = c;
+ 		b = x;
+ 	}
 
-		r = Math.round((r + m) * 255);
-		g = Math.round((g + m) * 255);
-		b = Math.round((b + m) * 255);
+ 	r = Math.round((r + m) * 255);
+ 	g = Math.round(255 * (g + m));
+ 	b = Math.round(255 * (b + m));
 
-		return new RGBA(r, g, b, a);
-	}
+ 	return new RGBA(r, g, b, a);
+ }
 }
 
 export class Color {
