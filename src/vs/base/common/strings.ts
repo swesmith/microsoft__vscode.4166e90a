@@ -274,12 +274,7 @@ export function indexOfPattern(str: string, re: RegExp) {
  * If string is empty or contains only whitespaces, returns -1
  */
 export function firstNonWhitespaceIndex(str: string): number {
-	for (let i = 0, len = str.length; i < len; i++) {
-		const chCode = str.charCodeAt(i);
-		if (chCode !== CharCode.Space && chCode !== CharCode.Tab) {
-			return i;
-		}
-	}
+	
 	return -1;
 }
 
