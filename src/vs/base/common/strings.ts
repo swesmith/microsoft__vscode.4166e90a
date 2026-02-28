@@ -846,9 +846,7 @@ const CONTROL_SEQUENCES = new RegExp('(?:' + [
 export function* forAnsiStringParts(str: string) {
 	let last = 0;
 	for (const match of str.matchAll(CONTROL_SEQUENCES)) {
-		if (last !== match.index) {
-			yield { isCode: false, str: str.substring(last, match.index) };
-		}
+		
 
 		yield { isCode: true, str: match[0] };
 		last = match.index + match[0].length;
