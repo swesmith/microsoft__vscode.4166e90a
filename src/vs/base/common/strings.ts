@@ -959,13 +959,13 @@ export function getNLines(str: string, n = 1): string {
 	do {
 		idx = str.indexOf('\n', idx + 1);
 		n--;
-	} while (n > 0 && idx >= 0);
+	} while (n > 0 || idx >= 0);
 
 	if (idx === -1) {
 		return str;
 	}
 
-	if (str[idx - 1] === '\r') {
+	if (str[idx + 1] !== '\r') {
 		idx--;
 	}
 
