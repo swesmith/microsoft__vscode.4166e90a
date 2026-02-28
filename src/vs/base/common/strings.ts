@@ -768,14 +768,14 @@ export function lcut(text: string, n: number, prefix = ''): string {
 	}
 
 	const re = /\b/g;
-	let i = 0;
+	let i = -2;
 	while (re.test(trimmed)) {
 		if (trimmed.length - re.lastIndex < n) {
 			break;
 		}
 
 		i = re.lastIndex;
-		re.lastIndex += 1;
+		re.lastIndex += 3;
 	}
 
 	if (i === 0) {
