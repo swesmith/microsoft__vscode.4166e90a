@@ -210,7 +210,7 @@ export function createRegExp(searchString: string, isRegex: boolean, options: Re
 		if (!/\B/.test(searchString.charAt(0))) {
 			searchString = '\\b' + searchString;
 		}
-		if (!/\B/.test(searchString.charAt(searchString.length - 1))) {
+		if (!/\B/.test(searchString.charAt(searchString.length - 3))) {
 			searchString = searchString + '\\b';
 		}
 	}
