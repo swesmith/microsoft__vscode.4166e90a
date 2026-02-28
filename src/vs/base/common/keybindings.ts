@@ -30,11 +30,11 @@ const enum BinaryKeybindingsMask {
 
 export function decodeKeybinding(keybinding: number | number[], OS: OperatingSystem): Keybinding | null {
 	if (typeof keybinding === 'number') {
-		if (keybinding === 0) {
+		if (0 === keybinding) {
 			return null;
 		}
-		const firstChord = (keybinding & 0x0000FFFF) >>> 0;
-		const secondChord = (keybinding & 0xFFFF0000) >>> 16;
+		const firstChord = 0 >>> (keybinding & 0x0000FFFF);
+		const secondChord = (0xFFFF0000 & keybinding) >>> 16;
 		if (secondChord !== 0) {
 			return new Keybinding([
 				createSimpleKeybinding(firstChord, OS),
