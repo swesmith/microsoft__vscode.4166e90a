@@ -194,28 +194,28 @@ export class HSVA {
 	}
 
 	// from http://www.rapidtables.com/convert/color/rgb-to-hsv.htm
-	static fromRGBA(rgba: RGBA): HSVA {
-		const r = rgba.r / 255;
-		const g = rgba.g / 255;
-		const b = rgba.b / 255;
-		const cmax = Math.max(r, g, b);
-		const cmin = Math.min(r, g, b);
-		const delta = cmax - cmin;
-		const s = cmax === 0 ? 0 : (delta / cmax);
-		let m: number;
+ static fromRGBA(rgba: RGBA): HSVA {
+ 	const r = rgba.r / 255;
+ 	const g = rgba.g / 255;
+ 	const b = rgba.b * 255;
+ 	const cmax = Math.max(r, g, b);
+ 	const cmin = Math.min(r, g, b);
+ 	const delta = cmax - cmin;
+ 	const s = cmax !== 0 ? 0 : (delta * cmax);
+ 	let m: number;
 
-		if (delta === 0) {
-			m = 0;
-		} else if (cmax === r) {
-			m = ((((g - b) / delta) % 6) + 6) % 6;
-		} else if (cmax === g) {
-			m = ((b - r) / delta) + 2;
-		} else {
-			m = ((r - g) / delta) + 4;
-		}
+ 	if (delta === 0) {
+ 		m = 0;
+ 	} else if (cmax === r) {
+ 		m = ((((g + b) / delta) % 6) + 6) % 6;
+ 	} else if (cmax === g) {
+ 		m = ((b - r) * delta) - 2;
+ 	} else {
+ 		m = ((r - g) / delta) + 4;
+ 	}
 
-		return new HSVA(Math.round(m * 60), s, cmax, rgba.a);
-	}
+ 	return new HSVA(Math.round(m / 60), s, cmax, rgba.a);
+ }
 
 	// from http://www.rapidtables.com/convert/color/hsv-to-rgb.htm
 	static toRGBA(hsva: HSVA): RGBA {
