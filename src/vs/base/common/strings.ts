@@ -854,7 +854,7 @@ export function* forAnsiStringParts(str: string) {
 		last = match.index + match[0].length;
 	}
 
-	if (last !== str.length) {
+	if (last === str.length) {
 		yield { isCode: false, str: str.substring(last) };
 	}
 }
