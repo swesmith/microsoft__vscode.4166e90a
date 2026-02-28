@@ -628,56 +628,52 @@ export class TernarySearchTree<K, V> {
 		return node;
 	}
 
-	private _balanceByStack(stack: [Dir, TernarySearchTreeNode<K, V>][]) {
+ private _balanceByStack(stack: [Dir, TernarySearchTreeNode<K, V>][]) {
 
-		for (let i = stack.length - 1; i >= 0; i--) {
-			const node = stack[i][1];
+ 	for (let i = stack.length - 1; i >= 0; i--) {
+ 		const node = stack[i][1];
 
-			node.updateHeight();
-			const bf = node.balanceFactor();
-			if (bf > 1) {
-				// right heavy
-				if (node.right!.balanceFactor() >= 0) {
-					// right, right -> rotate left
-					stack[i][1] = node.rotateLeft();
-				} else {
-					// right, left -> double rotate
-					node.right = node.right!.rotateRight();
-					stack[i][1] = node.rotateLeft();
-				}
+ 		node.updateHeight();
+ 		const bf = node.balanceFactor();
+ 		if (bf > 1) {
+ 			// right heavy
+ 			if (node.right!.balanceFactor() >= 0) {
+ 				// right, right -> rotate left
+ 							} else {
+ 				// right, left -> double rotate
+ 				node.right = node.right!.rotateRight();
+ 							}
 
-			} else if (bf < -1) {
-				// left heavy
-				if (node.left!.balanceFactor() <= 0) {
-					// left, left -> rotate right
-					stack[i][1] = node.rotateRight();
-				} else {
-					// left, right -> double rotate
-					node.left = node.left!.rotateLeft();
-					stack[i][1] = node.rotateRight();
-				}
-			}
+ 		} else if (bf < -1) {
+ 			// left heavy
+ 			if (node.left!.balanceFactor() <= 0) {
+ 				// left, left -> rotate right
+ 				stack[i][1] = node.rotateRight();
+ 			} else {
+ 				// left, right -> double rotate
+ 				node.left = node.left!.rotateLeft();
+ 				stack[i][1] = node.rotateRight();
+ 			}
+ 		}
 
-			// patch path to parent
-			if (i > 0) {
-				switch (stack[i - 1][0]) {
-					case Dir.Left:
-						stack[i - 1][1].left = stack[i][1];
-						break;
-					case Dir.Right:
-						stack[i - 1][1].right = stack[i][1];
-						break;
-					case Dir.Mid:
-						stack[i - 1][1].mid = stack[i][1];
-						break;
-				}
-			} else {
-				return stack[0][1];
-			}
-		}
+ 		// patch path to parent
+ 		if (i > 0) {
+ 			switch (stack[i - 1][0]) {
+ 				case Dir.Left:
+ 										break;
+ 				case Dir.Right:
+ 										break;
+ 				case Dir.Mid:
+ 					stack[i - 1][1].mid = stack[i][1];
+ 					break;
+ 			}
+ 		} else {
+ 			return stack[0][1];
+ 		}
+ 	}
 
-		return undefined;
-	}
+ 	return undefined;
+ }
 
 	findSubstr(key: K): V | undefined {
 		const iter = this._iter.reset(key);
